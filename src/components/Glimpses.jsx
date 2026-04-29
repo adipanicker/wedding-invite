@@ -69,7 +69,13 @@ export default function Glimpses() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        style={{ fontFamily: "'Great Vibes', cursive", color: "#FAF3E0" }}
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontStyle: "italic",
+          fontWeight: 300,
+          color: "#2A161A",
+          fontSize: 44,
+        }}
         className="text-5xl mb-3 px-6"
       >
         The Engagement
@@ -82,7 +88,7 @@ export default function Glimpses() {
         transition={{ delay: 0.45, duration: 0.6 }}
         style={{
           fontFamily: "'Cormorant Garamond', serif",
-          color: "#FAF3E099",
+          color: "#5C2030",
           fontSize: 17,
         }}
         className="mb-10 px-6 max-w-xs"
@@ -126,7 +132,7 @@ export default function Glimpses() {
             animate={{ opacity: 1 }}
             style={{
               fontFamily: "'EB Garamond', serif",
-              color: "#FAF3E055",
+              color: "#5C2030AA",
               fontSize: 13,
             }}
             className="mb-6 px-6"

@@ -15,6 +15,10 @@ const messages = {
   ],
 };
 
+const bridePink = "#E85D8E";
+const bridePinkSoft = "#E85D8E22";
+const bridePinkText = "#B83267";
+
 export default function TeamPicker() {
   const [votes, setVotes] = useState({ bride: 847, groom: 623 });
   const [chosen, setChosen] = useState(null);
@@ -25,7 +29,7 @@ export default function TeamPicker() {
 
     const colors =
       team === "bride"
-        ? ["#8B1A1A", "#C9A84C", "#FAF3E0"]
+        ? [bridePink, "#F8A8C3", "#FAF3E0"]
         : ["#1A4A2E", "#C9A84C", "#FAF3E0"];
 
     confetti({
@@ -52,10 +56,10 @@ export default function TeamPicker() {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.8 }}
       className="relative py-20 px-6 flex flex-col items-center text-center overflow-hidden"
-      // UPDATED: Light blush pink background to continue the hero gradient
       style={{
         background:
-          "linear-gradient(to bottom, #1A0A0A 0%, #FDE8EE 40%, #FFF0E6 100%)",
+          "linear-gradient(180deg, #FFEAF3 0%, #FFD6E7 55%, #FFF0F6 100%)",
+        backgroundColor: "#FFEAF3",
       }}
     >
       {/* Decorative top divider */}
@@ -131,8 +135,8 @@ export default function TeamPicker() {
           className="flex-1 py-5 rounded-2xl flex flex-col items-center gap-1 transition-all duration-300"
           style={{
             background:
-              chosen === "bride" ? "#8B1A1A" : chosen ? "#8B1A1A22" : "#8B1A1A",
-            border: "1px solid #8B1A1A",
+              chosen === "bride" ? bridePink : chosen ? bridePinkSoft : bridePink,
+            border: `1px solid ${bridePink}`,
             opacity: chosen && chosen !== "bride" ? 0.4 : 1,
             cursor: chosen ? "default" : "pointer",
           }}
@@ -227,7 +231,7 @@ export default function TeamPicker() {
                 initial={{ width: 0 }}
                 animate={{ width: `${bridePct}%` }}
                 transition={{ duration: 1, ease: "easeOut" }}
-                style={{ background: "#8B1A1A" }}
+                style={{ background: bridePink }}
               />
               <motion.div
                 initial={{ width: 0 }}
@@ -240,7 +244,7 @@ export default function TeamPicker() {
               <span
                 style={{
                   fontFamily: "'Cinzel', serif",
-                  color: "#8B1A1A",
+                  color: bridePinkText,
                   fontSize: 11,
                 }}
               >

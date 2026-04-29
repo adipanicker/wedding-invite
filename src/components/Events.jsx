@@ -3,14 +3,34 @@ import { motion } from "framer-motion";
 const events = [
   {
     id: 1,
+    name: "Mehendi",
+    tagline: "Henna & Heritage",
+    emoji: "🌿",
+    date: "8th June 2026",
+    time: "5:00 PM Onwards",
+    venue: "Adat, Thrissur",
+    sublocation: "At the family home",
+    description: "An evening of intricate art, good music & better company 🎶",
+    dressCode: "Dress in shades of Green — the more the merrier!",
+    photo: "/mehendi.jpeg",
+    overlay:
+      "linear-gradient(to bottom, rgba(60,80,40,0.3) 0%, rgba(30,50,20,0.82) 100%)",
+    accentColor: "#7BAF5A",
+    tagBg: "#EEF5E6",
+    tagText: "#3A5E1A",
+    mapsUrl: "https://maps.google.com/?q=Adat+Thrissur",
+  },
+  {
+    id: 2,
     name: "Haldi",
     tagline: "Sunshine & Turmeric",
     emoji: "🌸",
     date: "9th June 2026",
-    time: "Morning",
+    time: "10:00 AM Onwards",
     venue: "Adat, Thrissur",
     sublocation: "At the family home",
-    description: "Come bless the couple with turmeric, laughter, and love 🧡",
+    description: "Come bless the couple with turmeric, laughter, and love",
+    dressCode: "Dress in Yellow & Sunshine!",
     photo: "/haldi.jpeg",
     overlay:
       "linear-gradient(to bottom, rgba(180,100,0,0.3) 0%, rgba(120,60,0,0.75) 100%)",
@@ -20,33 +40,16 @@ const events = [
     mapsUrl: "https://maps.google.com/?q=Adat+Thrissur",
   },
   {
-    id: 2,
-    name: "Mehendi",
-    tagline: "Henna & Heritage",
-    emoji: "🌿",
-    date: "9th June 2026",
-    time: "Evening",
-    venue: "Gokulam Sabari Hall",
-    sublocation: "Guruvayur",
-    description: "An evening of intricate art, good music & better company 🎶",
-    photo: "/mehendi.jpeg",
-    overlay:
-      "linear-gradient(to bottom, rgba(60,80,40,0.3) 0%, rgba(30,50,20,0.82) 100%)",
-    accentColor: "#7BAF5A",
-    tagBg: "#EEF5E6",
-    tagText: "#3A5E1A",
-    mapsUrl: "https://maps.google.com/?q=Gokulam+Sabari+Hall+Guruvayur",
-  },
-  {
     id: 3,
     name: "Wedding",
     tagline: "Blessings & Beginnings",
     emoji: "🛕",
     date: "10th June 2026",
-    time: "Morning",
+    time: "Muhurtam 7:30 AM – 8:30 AM",
     venue: "Guruvayur Temple",
     sublocation: "Guruvayur, Kerala",
     description: "The sacred union. The moment we've all been waiting for 🙏",
+    dressCode: null,
     photo: "/guruvayur.jpeg",
     overlay:
       "linear-gradient(to bottom, rgba(100,50,0,0.2) 0%, rgba(60,20,0,0.80) 100%)",
@@ -58,13 +61,15 @@ const events = [
   {
     id: 4,
     name: "Reception",
-    tagline: "Glam & Celebrations",
+    tagline: "Blessings & Celebrations",
     emoji: "✨",
     date: "10th June 2026",
-    time: "Afternoon",
+    time: "10:00 AM Onwards · Followed by Lunch",
     venue: "Gokulam Sabari Hall",
     sublocation: "Guruvayur",
-    description: "Dressed up, decked out & ready to party 💃🕺",
+    description:
+      "Join us on stage to bless the couple, followed by a grand lunch 🍽️",
+    dressCode: "Men — Mundu & Shirt · Women — Saree",
     photo: "/reception1.jpg",
     overlay:
       "linear-gradient(to bottom, rgba(80,20,40,0.3) 0%, rgba(50,10,20,0.82) 100%)",
@@ -79,10 +84,11 @@ const events = [
     tagline: "Sunsets & Shenanigans",
     emoji: "🎉",
     date: "10th June 2026",
-    time: "Evening",
+    time: "6:00 PM Onwards",
     venue: "Deja Blu",
     sublocation: "Snehatheeram, Thrissur",
     description: "Golden hour vibes, great music & memories forever 🌅",
+    dressCode: "Indo Western outfits - Dress to impress!",
     photo: "/dejablu.jpeg",
     overlay:
       "linear-gradient(to bottom, rgba(150,80,0,0.2) 0%, rgba(80,30,0,0.82) 100%)",
@@ -101,7 +107,8 @@ export default function Events() {
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
       style={{
-        background: "linear-gradient(to bottom, #FFF5F7 0%, #FFF8F0 100%)",
+        background:
+          "linear-gradient(to bottom, #FFF0E6 0%, #F9E0C0 30%, #F5D5A8 70%, #FFF0D0 100%)",
       }}
       className="py-20 px-5 flex flex-col items-center"
     >
@@ -144,7 +151,13 @@ export default function Events() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.3, duration: 0.6 }}
-        style={{ fontFamily: "'Great Vibes', cursive", color: "#2A161A" }}
+        style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontStyle: "italic",
+          fontWeight: 300,
+          color: "#2A161A",
+          fontSize: 44,
+        }}
         className="text-5xl mb-12 text-center"
       >
         The Celebrations
@@ -274,28 +287,52 @@ export default function Events() {
                   color: "#FAF3E0CC",
                   fontSize: 15,
                 }}
-                className="mb-5 flex-1"
+                className="mb-4 flex-1"
               >
                 {event.description}
               </p>
 
+              {/* Dress Code */}
+              {event.dressCode && (
+                <div
+                  className="px-3 py-2 rounded-xl mb-4"
+                  style={{
+                    background: `${event.tagBg}CC`,
+                    backdropFilter: "blur(4px)",
+                  }}
+                >
+                  <p
+                    style={{
+                      fontFamily: "'EB Garamond', serif",
+                      color: event.tagText,
+                      fontSize: 14,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {event.dressCode}
+                  </p>
+                </div>
+              )}
+
               {/* Directions button */}
-              <a
-                href={event.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="self-start px-5 py-2 rounded-full flex items-center gap-2"
-                style={{
-                  background: event.accentColor,
-                  fontFamily: "'Cinzel', serif",
-                  color: "#1A0A00",
-                  fontSize: 11,
-                  letterSpacing: "0.12em",
-                  textDecoration: "none",
-                }}
-              >
-                📍 Get Directions
-              </a>
+              {event.mapsUrl && (
+                <a
+                  href={event.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start px-5 py-2 rounded-full flex items-center gap-2"
+                  style={{
+                    background: event.accentColor,
+                    fontFamily: "'Cinzel', serif",
+                    color: "#1A0A00",
+                    fontSize: 11,
+                    letterSpacing: "0.12em",
+                    textDecoration: "none",
+                  }}
+                >
+                  📍 Get Directions
+                </a>
+              )}
             </div>
           </motion.div>
         ))}

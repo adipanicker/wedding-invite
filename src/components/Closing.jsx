@@ -70,22 +70,24 @@ export default function Closing() {
   };
 
   const addToCalendar = () => {
-    const ics = `BEGIN:VCALENDAR
-VERSION:2.0
-BEGIN:VEVENT
-SUMMARY:Wedding of Athira & Shreerang
-DTSTART:20260610T060000Z
-DTEND:20260610T100000Z
-LOCATION:Guruvayur Temple, Kerala
-DESCRIPTION:You are cordially invited!
-END:VEVENT
-END:VCALENDAR`;
-    const blob = new Blob([ics], { type: "text/calendar" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "athira-shreerang-wedding.ics";
-    a.click();
+    const details =
+      "You're cordially invited to the wedding of Athira and Shreerang! 🎉%0A%0A" +
+      "📍 Guruvayur Temple, Kerala%0A" +
+      "⏰ Muhurtam: 7:30 AM – 8:30 AM%0A" +
+      "🎊 Reception & Lunch to follow at Gokulam Sabari Hall%0A%0A" +
+      "With love, the Budbadkar & Panicker families 🌸";
+
+    const url =
+      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=💍+Wedding+of+Athira+%26+Shreerang" +
+      "&dates=20260610T043000Z/20260610T073000Z" +
+      "&location=Guruvayur+Temple,+Guruvayur,+Kerala" +
+      "&details=" +
+      details +
+      "&recur=RDATE:20260607" +
+      "&reminder=4320";
+
+    window.open(url, "_blank");
   };
 
   return (
@@ -93,7 +95,7 @@ END:VCALENDAR`;
       className="relative py-20 px-5 flex flex-col items-center overflow-hidden"
       style={{
         background:
-          "linear-gradient(to bottom, #FFF8F0 0%, #FDE8EE 40%, #1A0A0A 100%)",
+          "linear-gradient(to bottom, #FFF8F0 0%, #FDE8EE 40%, #3D1A1A 100%)",
       }}
     >
       {/* Floating petals */}
@@ -181,7 +183,20 @@ END:VCALENDAR`;
           transition={{ delay: 0.8 }}
           className="text-3xl mt-2"
         >
-          🪭
+          <img
+            src="/close.png"
+            alt="Athira & Shreerang"
+            style={{
+              width: 220,
+              height: 220,
+              objectFit: "contain",
+              maskImage:
+                "radial-gradient(ellipse 80% 80% at center, black 50%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 80% 80% at center, black 50%, transparent 100%)",
+            }}
+            className="mt-2"
+          />
         </motion.span>
       </motion.div>
 
